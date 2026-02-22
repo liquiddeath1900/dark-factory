@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spec Writing Guide — Dark Factory</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="nav">
+    <span class="brand">Dark Factory</span>
+    <a href="index.html">Home</a>
+    <a href="01-what-is-dark-factory.html">The Concept</a>
+    <a href="02-our-playbook.html">Our Playbook</a>
+    <a href="03-tools-and-costs.html">Tools &amp; Costs</a>
+    <a href="04-spec-writing-guide.html" class="active">Spec Writing</a>
+    <a href="05-revenue-opportunities.html">Revenue</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- ============================================================ -->
+    <!-- HERO -->
+    <!-- ============================================================ -->
+    <h1>The Spec Writing Guide</h1>
+    <p class="subtitle">
+      The #1 skill in the dark factory. If you can describe what should exist
+      clearly enough, AI will build it.
+    </p>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: What Is a Spec? -->
+    <!-- ============================================================ -->
+    <h2>What Is a Spec?</h2>
+
+    <p>
+      A <strong>spec</strong> (short for specification) is a document that describes what software
+      should <em>do</em> — written in plain English, not code. You don't need to know how to
+      program to write one. You just need to know what you want.
+    </p>
+
+    <p>
+      Think of it like writing extremely detailed instructions for a brilliant but
+      <strong>literal-minded builder</strong>. The builder (AI agent) will do exactly what you
+      describe — no more, no less. If you're vague, the AI guesses. If you're precise,
+      the AI delivers.
+    </p>
+
+    <p>
+      Here's an analogy that makes it click:
+    </p>
+
+    <div class="card-grid">
+      <div class="spec-card bad">
+        <h4>&#10007; Ordering food wrong</h4>
+        <p>"Bring me something good."</p>
+        <p style="margin-top:0.5rem;">You get whatever the chef feels like. It might be fine. It won't be what you wanted.</p>
+      </div>
+      <div class="spec-card good">
+        <h4>&#10003; Ordering food right</h4>
+        <p>"A medium-rare ribeye, 12oz, with garlic mashed potatoes, no parsley, extra butter on the side."</p>
+        <p style="margin-top:0.5rem;">You get exactly what you want.</p>
+      </div>
+    </div>
+
+    <div class="callout important">
+      <strong>Core truth:</strong> You don't need to know HOW to build software.
+      You need to know WHAT the software should do and for WHOM.
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: The NLSpec Format -->
+    <!-- ============================================================ -->
+    <h2>The NLSpec Format — Our Template</h2>
+
+    <p>
+      <strong>NLSpec</strong> stands for Natural Language Specification. It's a markdown document
+      with a standard set of sections. Every spec you write in the dark factory should follow
+      this structure.
+    </p>
+
+    <pre><code># [Project Name] — Specification
+
+## 1. Overview
+What this software does and why it exists. (2-3 sentences max)
+
+## 2. Users
+Who uses this? What do they need? What's their skill level?
+
+## 3. What It Must Do (Functional Requirements)
+- The system MUST [do specific thing]
+- The system MUST [do another specific thing]
+- When [condition], the system MUST [response]
+
+## 4. What It Must NOT Do (Constraints)
+- The system MUST NOT [bad behavior]
+- The system MUST NOT exceed [limit]
+
+## 5. User Flows
+Step-by-step: what happens when a user does X?
+1. User opens the app
+2. User sees [specific screen]
+3. User clicks [specific button]
+4. System responds with [specific action]
+
+## 6. Edge Cases
+What happens when things go wrong?
+- If the user enters invalid data: [what happens]
+- If the API is down: [what happens]
+- If the user has no internet: [what happens]
+
+## 7. Look &amp; Feel
+- Mobile-first design
+- Dark theme / Light theme / [specify]
+- [Any branding requirements]
+
+## 8. Definition of Done
+How do we know it's finished?
+- [ ] All functional requirements pass
+- [ ] All edge cases handled
+- [ ] Loads in under 2 seconds
+- [ ] Works on mobile and desktop</code></pre>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: Good Spec vs Bad Spec -->
+    <!-- ============================================================ -->
+    <h2>Good Spec vs Bad Spec — Side by Side</h2>
+
+    <p>Here's what the difference looks like in practice, using a real project type.</p>
+
+    <div class="card-grid">
+
+      <!-- BAD SPEC -->
+      <div class="spec-card bad">
+        <h4>&#10007; Bad Spec <span class="badge badge-red">Vague</span></h4>
+        <pre style="margin:0; font-size:0.8rem;"><code>Build me a landing page
+
+Make a nice landing page for my SEO
+agency. It should look professional
+and have a contact form. Make it fast
+and mobile-friendly.</code></pre>
+        <p>
+          <strong style="color:var(--accent-red);">What's wrong:</strong>
+          "Nice" and "professional" mean nothing to an AI. No specific sections, no content,
+          no colors, no form fields defined. The AI will guess everything — and you'll get
+          something generic you didn't ask for.
+        </p>
+      </div>
+
+      <!-- GOOD SPEC -->
+      <div class="spec-card good">
+        <h4>&#10003; Good Spec <span class="badge badge-green">Precise</span></h4>
+        <pre style="margin:0; font-size:0.78rem; line-height:1.5;"><code>## Overview
+A single-page website for SeamlessFlow.ai,
+an NYC-based SEO and automation agency.
+
+## Users
+Small business owners in NYC looking for
+SEO help. Non-technical. Browsing on mobile
+phones primarily.
+
+## What It Must Do
+- Display hero section with headline:
+  "Grow Your Local Business With
+   AI-Powered SEO"
+- Show 3 service cards:
+  Local SEO ($500/mo),
+  Website Audit (one-time $200),
+  Google Business Profile ($300/mo)
+- Contact form with fields: Name, Email,
+  Phone, Business Name, Message
+- Form submits to Supabase database
+- Thank you message appears after submit
+- Phone number click-to-call on mobile
+
+## Edge Cases
+- If form fails: show "Something went wrong,
+  please call us at (555) 123-4567"
+- If JS disabled: form still works
+  (server-side fallback)
+
+## Look &amp; Feel
+- Dark theme (#0d1117 background)
+- Accent color: #58a6ff
+- Mobile-first, max-width 960px
+- Google Fonts: Inter
+
+## Definition of Done
+- [ ] All 3 service cards display correctly
+- [ ] Form submits to Supabase
+- [ ] Page loads under 2 seconds on 3G
+- [ ] Works on iPhone SE screen size
+- [ ] No horizontal scroll on any device</code></pre>
+        <p>
+          <strong style="color:var(--accent-green);">What's right:</strong>
+          Every decision is made upfront. The AI has no guesswork to do. Colors, content,
+          behavior, edge cases, and completion criteria are all specified.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: Writing Scenarios -->
+    <!-- ============================================================ -->
+    <h2>Writing Scenarios — The Tests That Keep AI Honest</h2>
+
+    <p>
+      Scenarios are behavioral tests written <em>before</em> you build. They live in a
+      separate folder the AI never sees during construction. After the build, you run them
+      to verify the result is correct. Scenarios are how you stay in control.
+    </p>
+
+    <pre><code>Scenario: New visitor submits contact form
+  Given: A user visits seamlessflow.ai on an iPhone
+  When: They scroll to the contact form
+  And:  They fill in Name="John", Email="john@test.com",
+        Phone="555-1234", Business="Joe's Pizza"
+  And:  They tap "Send Message"
+  Then: They see "Thank you, John! We'll be in touch
+        within 24 hours."
+  And:  The Supabase database contains a new row with
+        their info
+
+Scenario: Form submission fails
+  Given: The Supabase API is unreachable
+  When:  A user submits the contact form
+  Then:  They see "Something went wrong, please call us
+         at (555) 123-4567"
+  And:   No data is lost (stored locally for retry)</code></pre>
+
+    <h3>Key Rules for Scenarios</h3>
+
+    <ul>
+      <li>Scenarios describe what the <strong>user sees and does</strong> — not what the code does internally.</li>
+      <li>Write at least <strong>5 scenarios per feature</strong>: the happy path + 4 things that could go wrong.</li>
+      <li>Store scenarios in a <strong>separate folder</strong> that agents don't access during building.</li>
+      <li>Use <strong>Given-When-Then format</strong> (called Gherkin) — it forces you to be specific and concrete.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: Common Mistakes -->
+    <!-- ============================================================ -->
+    <h2>Common Mistakes</h2>
+
+    <details>
+      <summary>Being too vague</summary>
+      <p>
+        "Make it look good" tells the AI nothing. Be specific: what colors, what layout,
+        what content goes where. If you can't describe it in words, find a reference URL
+        and say "styled like this, but with these differences."
+      </p>
+    </details>
+
+    <details>
+      <summary>Forgetting edge cases</summary>
+      <p>
+        What happens if the network is slow? What if the user enters emoji in a phone number
+        field? What if they hit submit twice? What if they're on a 3-year-old Android?
+        Edge cases are where software breaks. Spec them explicitly.
+      </p>
+    </details>
+
+    <details>
+      <summary>Writing implementation instructions instead of behavior</summary>
+      <p>
+        Don't say "use React with a useState hook." Say "when the user types, the form
+        updates in real-time." Let the AI choose HOW to build it. You define WHAT it does.
+        Micro-managing the implementation usually makes things worse.
+      </p>
+    </details>
+
+    <details>
+      <summary>Not defining "done"</summary>
+      <p>
+        Without a Definition of Done checklist, you can't evaluate the output and you'll
+        never feel confident shipping. Every spec must end with a checklist. Check each
+        box manually before you call the feature complete.
+      </p>
+    </details>
+
+    <details>
+      <summary>Skipping user flows</summary>
+      <p>
+        If you don't describe the step-by-step user journey, the AI builds features in
+        isolation that don't connect into a coherent experience. Always write out the
+        full flow: what the user sees, clicks, types, and expects back — in order.
+      </p>
+    </details>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: Practice Exercises -->
+    <!-- ============================================================ -->
+    <h2>Practice Exercises</h2>
+
+    <p>
+      Write your own spec for each of these. Then run it through Claude Code and see what
+      comes out. Improve the spec. Run again. That's the loop.
+    </p>
+
+    <div class="exercise-card">
+      <h4>Exercise 1 <span class="badge badge-green">Beginner</span> — Countdown Timer</h4>
+      <p style="font-size:0.9rem; color:var(--text-muted);">Write a spec for a personal countdown timer webpage.</p>
+      <ul>
+        <li>Counts down to a specific date and time</li>
+        <li>Shows days, hours, minutes, and seconds</li>
+        <li>Has a title the user can customize</li>
+        <li>Mobile-friendly layout</li>
+      </ul>
+    </div>
+
+    <div class="exercise-card">
+      <h4>Exercise 2 <span class="badge badge-orange">Intermediate</span> — Client Intake Form</h4>
+      <p style="font-size:0.9rem; color:var(--text-muted);">Write a spec for a form new clients fill out when they hire you.</p>
+      <ul>
+        <li>Collects business info: name, contact, service interest</li>
+        <li>Stores submissions to Supabase</li>
+        <li>Sends an email notification when a new form comes in</li>
+        <li>Validates required fields and email format before submit</li>
+      </ul>
+    </div>
+
+    <div class="exercise-card">
+      <h4>Exercise 3 <span class="badge badge-purple">Advanced</span> — Website Audit Tool</h4>
+      <p style="font-size:0.9rem; color:var(--text-muted);">Write a spec for an automated website audit generator.</p>
+      <ul>
+        <li>Accepts any URL as input</li>
+        <li>Checks: page speed, mobile-friendliness, SSL, meta tags, heading structure</li>
+        <li>Generates a report as a downloadable HTML file</li>
+        <li>Produces a score from 0–100 with section breakdowns</li>
+      </ul>
+    </div>
+
+    <div class="callout success">
+      <strong>Don't aim for perfect on the first try.</strong> The skill develops through
+      practice. Write a spec → run it through Claude Code → see what comes out → improve
+      the spec → run again. That's the loop. Every iteration makes you sharper.
+    </div>
+
+  </div><!-- /container -->
+
+  <footer class="footer">
+    Dark Factory Project — Built Feb 2026
+  </footer>
+
+</body>
+</html>

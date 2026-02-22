@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Playbook — Dark Factory</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- STICKY NAV -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <span class="nav-brand">Dark Factory</span>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="01-what-is-dark-factory.html">The Concept</a></li>
+        <li><a href="02-our-playbook.html" class="active">Our Playbook</a></li>
+        <li><a href="03-tools-and-costs.html">Tools &amp; Costs</a></li>
+        <li><a href="04-spec-writing-guide.html">Spec Writing</a></li>
+        <li><a href="05-revenue-opportunities.html">Revenue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Our Playbook: From Zero to Dark Factory</h1>
+      <p class="hero-subtitle">A step-by-step roadmap for three people building an autonomous software pipeline.</p>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- SECTION 1: THE THREE ROLES -->
+    <section class="section">
+      <h2 class="section-title">The Three Roles</h2>
+      <p class="section-intro">In a dark factory, human thinking is the input — not code. Each role owns a different type of thinking.</p>
+
+      <div class="card-grid">
+
+        <div class="card role-architect">
+          <div class="card-role-label">Spec Architect</div>
+          <h3>The Problem Understander</h3>
+          <p>Understands the problem deeply. Writes what the software should do in plain English specs. Doesn't need to code — needs to <strong>THINK</strong> clearly.</p>
+          <p class="card-note">Best fit: whoever understands the customer and market best.</p>
+        </div>
+
+        <div class="card role-scenario">
+          <div class="card-role-label">Scenario Designer</div>
+          <h3>The Edge Case Hunter</h3>
+          <p>Writes behavioral tests that verify the AI built it correctly. Thinks about edge cases, failure modes, and "what if" situations.</p>
+          <p class="card-note">Best fit: detail-oriented, QA mindset.</p>
+        </div>
+
+        <div class="card role-pipeline">
+          <div class="card-role-label">Pipeline Engineer</div>
+          <h3>The Orchestrator</h3>
+          <p>Sets up Claude Code, CI/CD, agent orchestration, and monitoring. Most technical role — keeps the factory running.</p>
+          <p class="card-note">Best fit: Vic (most experience).</p>
+        </div>
+
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Note:</strong> Roles overlap! In a 3-person team, everyone does a bit of everything. But having a primary owner for each role keeps things moving and prevents bottlenecks.
+      </div>
+    </section>
+
+    <!-- SECTION 2: PHASE ROADMAP -->
+    <section class="section">
+      <h2 class="section-title">Phase Roadmap</h2>
+      <p class="section-intro">Twelve weeks from MacBook setup to shipping a real product. Month 4+ is where the factory runs itself.</p>
+
+      <div class="timeline">
+
+        <!-- Phase 1 -->
+        <div class="timeline-item active">
+          <div class="timeline-marker">1</div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <span class="timeline-phase">Phase 1</span>
+              <h3>Foundation</h3>
+              <span class="timeline-dates">Weeks 1–2</span>
+            </div>
+            <ul class="timeline-tasks">
+              <li><span class="who-badge who-all">All</span> Install Claude Code CLI ($100/mo Max plan) and set up MacBook dev environment</li>
+              <li><span class="who-badge who-all">All</span> Read the StrongDM Attractor specs at <a href="https://github.com/strongdm/attractor" target="_blank">github.com/strongdm/attractor</a> — all 3 markdown files</li>
+              <li><span class="who-badge who-all">All</span> Complete 3 practice exercises from the <a href="04-spec-writing-guide.html">Spec Writing Guide</a></li>
+              <li><span class="who-badge who-pipeline">Pipeline</span> Set up shared GitHub repo and basic CI/CD with GitHub Actions</li>
+            </ul>
+
+            <div class="callout callout-checklist">
+              <strong>Day 1 Checklist — Run these in your Mac Terminal in order:</strong>
+              <ol class="checklist">
+                <li>
+                  Install Homebrew:
+                  <code class="code-block">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code>
+                </li>
+                <li>
+                  Install Node.js:
+                  <code class="code-inline">brew install node</code>
+                </li>
+                <li>
+                  Install Claude Code:
+                  <code class="code-inline">npm install -g @anthropic-ai/claude-code</code>
+                </li>
+                <li>Create a GitHub account (if you don't have one)</li>
+                <li>Clone the team repo</li>
+                <li>
+                  Run your first Claude Code session — just type:
+                  <code class="code-inline">claude</code>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="timeline-item">
+          <div class="timeline-marker">2</div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <span class="timeline-phase">Phase 2</span>
+              <h3>First Spec</h3>
+              <span class="timeline-dates">Weeks 3–4</span>
+            </div>
+            <ul class="timeline-tasks">
+              <li><span class="who-badge who-all">All</span> Pick a SMALL, well-defined project — examples: a simple landing page generator, a client intake form, a URL shortener</li>
+              <li><span class="who-badge who-architect">Architect</span> Write the full NLSpec using the <a href="templates/spec-template.md">spec template</a></li>
+              <li><span class="who-badge who-scenario">Scenario</span> Write 5–10 behavioral scenarios using the scenario template</li>
+              <li><span class="who-badge who-pipeline">Pipeline</span> Set up Attractor or a simple Claude Code automation pipeline</li>
+              <li><span class="who-badge who-all">All</span> Run the first agent loop: feed spec → agent builds → scenarios evaluate</li>
+            </ul>
+            <div class="callout callout-warning">
+              <strong>EXPECT FAILURE.</strong> The first few runs will produce garbage. That's normal and expected. Every failed run teaches you something. Iterate on the spec, not on the code.
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="timeline-item">
+          <div class="timeline-marker">3</div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <span class="timeline-phase">Phase 3</span>
+              <h3>Iteration &amp; Learning</h3>
+              <span class="timeline-dates">Weeks 5–8</span>
+            </div>
+            <ul class="timeline-tasks">
+              <li><span class="who-badge who-all">All</span> Run 10+ spec-to-software cycles on small projects</li>
+              <li><span class="who-badge who-all">All</span> Track what works and what doesn't in your specs — keep a running notes doc</li>
+              <li><span class="who-badge who-scenario">Scenario</span> Build a growing library of reusable scenario patterns</li>
+              <li><span class="who-badge who-pipeline">Pipeline</span> Optimize the agent loop: caching, model routing — Haiku for simple tasks, Sonnet for complex, Opus for critical decisions</li>
+              <li><span class="who-badge who-pipeline">Pipeline</span> Start building your first Digital Twin if your product calls external APIs</li>
+              <li><span class="who-badge who-all">All</span> Weekly team sync: 30 min — review what shipped, what broke, what to improve</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="timeline-item">
+          <div class="timeline-marker">4</div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <span class="timeline-phase">Phase 4</span>
+              <h3>First Real Product</h3>
+              <span class="timeline-dates">Weeks 9–12</span>
+            </div>
+            <ul class="timeline-tasks">
+              <li><span class="who-badge who-all">All</span> Pick a real product to build — see the <a href="05-revenue-opportunities.html">Revenue Opportunities page</a></li>
+              <li><span class="who-badge who-all">All</span> Full dark factory run: spec → agent → scenarios → ship</li>
+              <li><span class="who-badge who-all">All</span> Goal: ship something real that generates revenue or meaningfully saves time</li>
+              <li><span class="who-badge who-scenario">Scenario</span> Start measuring satisfaction scores — what % of scenarios pass?</li>
+            </ul>
+            <div class="callout callout-success">
+              <strong>Milestone:</strong> If satisfaction score &gt; 80%, you're operating at Level 4–5 of the dark factory spectrum. The pipeline is working.
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="timeline-item">
+          <div class="timeline-marker">5</div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <span class="timeline-phase">Phase 5</span>
+              <h3>Scale</h3>
+              <span class="timeline-dates">Month 4+</span>
+            </div>
+            <ul class="timeline-tasks">
+              <li><span class="who-badge who-all">All</span> Increase token budget as revenue comes in — let the factory fund itself</li>
+              <li><span class="who-badge who-pipeline">Pipeline</span> Build more Digital Twins for external services your products depend on</li>
+              <li><span class="who-badge who-architect">Architect</span> Expand product portfolio based on what's proven to work</li>
+              <li><span class="who-badge who-scenario">Scenario</span> Refine scenario libraries based on real customer feedback</li>
+              <li><span class="who-badge who-all">All</span> Consider scaling to Tier 2 budget ($3K/mo) for faster iteration cycles</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: WEEKLY SCHEDULE -->
+    <section class="section">
+      <h2 class="section-title">Weekly Schedule Template</h2>
+      <p class="section-intro">A repeatable weekly rhythm keeps momentum without burning out a small team.</p>
+
+      <div class="table-wrapper">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Activity</th>
+              <th>Who</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="day-cell">Monday</td>
+              <td>Review last week's agent output, plan this week's specs</td>
+              <td><span class="who-badge who-all">All 3</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Tuesday</td>
+              <td rowspan="3" class="midweek-cell">Write specs, run agent loops, evaluate scenarios</td>
+              <td rowspan="3"><span class="who-badge who-roles">Roles</span></td>
+            </tr>
+            <tr>
+              <td class="day-cell">Wednesday</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Thursday</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Friday</td>
+              <td>Ship what works, document what we learned, update scenarios</td>
+              <td><span class="who-badge who-all">All 3</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHAT SUCCESS LOOKS LIKE -->
+    <section class="section">
+      <h2 class="section-title">What Success Looks Like</h2>
+      <p class="section-intro">Concrete milestones — not vague goals. You'll know when you've hit each one.</p>
+
+      <div class="card-grid">
+
+        <div class="card success-card">
+          <div class="success-month">Month 1</div>
+          <span class="badge badge-green">Foundation</span>
+          <p class="success-statement">"We can write a spec and get Claude Code to build something from it."</p>
+          <p class="success-detail">The pipeline exists. The team has gone through the motion at least once. Everyone has touched a spec and seen the output.</p>
+        </div>
+
+        <div class="card success-card">
+          <div class="success-month">Month 2</div>
+          <span class="badge badge-orange">Validation</span>
+          <p class="success-statement">"Our scenarios catch when the AI builds it wrong."</p>
+          <p class="success-detail">The feedback loop is working. Bad output gets flagged automatically. You're not manually checking everything.</p>
+        </div>
+
+        <div class="card success-card">
+          <div class="success-month">Month 3</div>
+          <span class="badge badge-purple">Dark Factory</span>
+          <p class="success-statement">"We shipped a real product without writing any code."</p>
+          <p class="success-detail">A real user is using something real. No one on the team wrote a single line of code. The factory built it.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: MINDSET CALLOUT -->
+    <section class="section">
+      <div class="callout callout-important callout-large">
+        <p class="callout-quote">"The hardest part is NOT the technology. It's the mindset shift. You have to stop thinking <em>'I need to learn to code'</em> and start thinking <em>'I need to learn to specify.'</em> The AI codes. You think."</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Dark Factory Project — Built Feb 2026</p>
+  </footer>
+
+</body>
+</html>

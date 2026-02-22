@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tools &amp; Costs — Dark Factory</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- STICKY NAV -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <span class="nav-brand">Dark Factory</span>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="01-what-is-dark-factory.html">The Concept</a></li>
+        <li><a href="02-our-playbook.html">Our Playbook</a></li>
+        <li><a href="03-tools-and-costs.html" class="active">Tools &amp; Costs</a></li>
+        <li><a href="04-spec-writing-guide.html">Spec Writing</a></li>
+        <li><a href="05-revenue-opportunities.html">Revenue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="container">
+    <header class="hero">
+      <h1>Tools &amp; Costs</h1>
+      <p class="hero-subtitle">Everything you need, what it costs, and how to scale from $300/month to a full dark factory.</p>
+    </header>
+
+    <!-- SECTION 1: WHAT ARE TOKENS -->
+    <section class="section">
+      <h2>What Are Tokens? <small style="font-size:0.6em; color:var(--text-muted);">Explain Like I'm New</small></h2>
+
+      <div class="callout">
+        <div class="callout-title">The Simple Version</div>
+        <p>Tokens are units of AI "thinking." When you send text to an AI model, it breaks it into tokens — roughly <strong>1 token = 3/4 of a word</strong>. You pay per token.</p>
+        <p>Input tokens (what you send) are cheaper than output tokens (what the AI generates back). Think of it like electricity — you pay for how much computing intelligence you use.</p>
+        <p style="margin-bottom:0;">The more complex the task and the longer your conversation, the more tokens you burn. This is why knowing your tools matters.</p>
+      </div>
+
+      <h3>Quick Math</h3>
+      <div class="math-grid">
+        <div class="math-card">
+          <div class="math-number">1M tokens</div>
+          <div class="math-label">≈ 750,000 words — about 5 novels worth of text</div>
+        </div>
+        <div class="math-card">
+          <div class="math-number">100K–500K</div>
+          <div class="math-label">Tokens per typical coding agent run (one feature built)</div>
+        </div>
+        <div class="math-card">
+          <div class="math-number">$0.30–$1.50</div>
+          <div class="math-label">Cost per agent run at Sonnet pricing (~$3/million input tokens)</div>
+        </div>
+      </div>
+
+      <div class="callout important">
+        <div class="callout-title">Bottom Line</div>
+        You can build hundreds of features for the same cost as a single developer's hour. The math is on our side — you just need to know how to use the tools.
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE TOOLS -->
+    <section class="section">
+      <h2>The Tools</h2>
+      <p class="section-intro">Click any tool to expand it. Start with Claude Code — everything else is optional at first.</p>
+
+      <!-- Claude Code CLI — MAIN TOOL -->
+      <details class="main-tool" open>
+        <summary>
+          Claude Code CLI
+          <span class="badge badge-blue" style="margin-left:auto;">MAIN TOOL</span>
+          <span class="badge badge-green">Easy</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">AI coding agent that runs in your terminal. Reads your entire codebase, writes code, runs tests, and fixes bugs — all from a chat interface.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>$100/mo</strong> (Max 5x plan) or <strong>$200/mo</strong> (Max 20x plan) per person. Max = how many times faster than base you can go.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">This IS the factory. Every line of code we ship starts here. Non-negotiable tool — everyone on the team needs this on Day 1.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Easy to start. You type instructions in plain English. The terminal can feel scary at first but you'll adapt in a week.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Claude API -->
+      <details>
+        <summary>
+          Claude API
+          <span class="badge badge-orange" style="margin-left:auto;">Medium</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Raw programmatic access to Claude models — used to build automated pipelines where code calls the AI directly, not a human.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value">Pay per token: <strong>Opus $5/$25</strong> · <strong>Sonnet ~$3/$15</strong> · <strong>Haiku ~$0.25/$1.25</strong> per million in/out tokens. Zero fixed monthly cost.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">When we scale to automated agent loops — the factory running overnight without human input — this is what powers it.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Medium. Requires code to wire up. Vic handles setup; others interact through the products we build.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Attractor -->
+      <details>
+        <summary>
+          Attractor (by StrongDM)
+          <span class="badge badge-orange" style="margin-left:auto;">Medium</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Open-source pipeline orchestrator. Three markdown spec files that define how multiple AI agents coordinate and hand off work to each other.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>FREE.</strong> Open source. You only pay for the API tokens the agents consume while running.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">This is the blueprint for our factory structure. Instead of one agent doing everything, Attractor lets us coordinate specialists — writer, coder, tester — running in sequence.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Medium. The concepts map directly to what we already know: spec writing + role separation.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- GitHub -->
+      <details>
+        <summary>
+          GitHub
+          <span class="badge badge-green" style="margin-left:auto;">Easy</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Where our code lives. Version control (can always undo), collaboration hub, and home of our CI/CD pipeline (automated testing + deployment).</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>Free</strong> for public repos. <strong>$4/mo per person</strong> for private repos (Team plan). GitHub Actions free tier: <strong>2,000 minutes/month</strong> of automated workflows.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">Every project needs a code home. GitHub also lets Claude Code push and pull changes automatically — essential for automation.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Easy. You mostly click buttons on a website. Claude Code handles the git commands for you.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Cursor -->
+      <details>
+        <summary>
+          Cursor (AI Code Editor)
+          <span class="badge badge-green" style="margin-left:auto;">Easy</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">AI-powered code editor — like Microsoft Word for code, except it has AI that explains and writes code as you work.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>$20/mo</strong> per person.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">Good for learning — you can read and understand the code Claude writes. Optional: Claude Code CLI is more powerful for dark factory automation work.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Easy. Looks like a normal text editor. Great starting point for team members new to code.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Aider -->
+      <details>
+        <summary>
+          Aider (Open-Source AI CLI)
+          <span class="badge badge-green" style="margin-left:auto;">Easy</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Open-source AI coding assistant that runs in your terminal. Bring your own API key — no subscription needed.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>FREE</strong> software. You pay only API token costs (same Claude/OpenAI pricing). Zero monthly subscription.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">Alternative to Claude Code for git-heavy workflows. If we ever want to run agents without the $100/mo subscription, Aider is the move.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Easy once terminal basics are down. Strong git integration means every change is automatically tracked.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Codex CLI -->
+      <details>
+        <summary>
+          Codex CLI (OpenAI)
+          <span class="badge badge-orange" style="margin-left:auto;">Medium</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">OpenAI's coding agent — runs in terminal just like Claude Code, but powered by GPT-5 instead of Claude.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value">Pay per token: <strong>GPT-5 at $1.25/$10</strong> per million in/out tokens. No fixed monthly fee.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">Different AI models have different strengths. Running the same spec through Claude AND Codex can catch edge cases either one misses. Good for comparison and failover.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Medium. Setup is similar to Claude Code, but requires an OpenAI account and separate API key management.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- DeepEval -->
+      <details>
+        <summary>
+          DeepEval (AI Testing Framework)
+          <span class="badge badge-orange" style="margin-left:auto;">Medium</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Open-source testing framework for AI outputs. Uses LLM-as-judge — one AI grades whether another AI's code actually does what it should.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>FREE</strong> open source. API token costs to run evaluations (the grader model charges per token like anything else).</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">The Scenario Designer's main tool. Instead of manually checking every output, DeepEval automates quality checks across thousands of test cases.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Medium. Requires writing test cases in Python. But the Scenario Designer role is built around this — it becomes core workflow.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Supabase -->
+      <details>
+        <summary>
+          Supabase (Database &amp; Backend)
+          <span class="badge badge-green" style="margin-left:auto;">Easy</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Cloud database and backend platform — stores user data, handles logins, and provides APIs for any product we build.</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>Free tier</strong> is generous: 500MB database, 50K auth users, 5GB bandwidth. Paid plans from $25/mo when we need more.</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">Every product we ship needs somewhere to store data. Supabase gives us a production-grade database without needing a backend engineer.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Easy. Dashboard-based management. Claude Code handles the database code — you just need to understand what it's storing.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- n8n -->
+      <details>
+        <summary>
+          n8n (Workflow Automation)
+          <span class="badge badge-green" style="margin-left:auto;">Easy</span>
+        </summary>
+        <div class="content">
+          <div>
+            <div class="field-label">What it is</div>
+            <div class="field-value">Visual workflow automation — connects our factory to the outside world (emails, Slack, Stripe, CRMs, anything with an API).</div>
+          </div>
+          <div>
+            <div class="field-label">What it costs</div>
+            <div class="field-value"><strong>Free</strong> if self-hosted on your own server. <strong>$20/mo</strong> for cloud-hosted version (easier, no server setup).</div>
+          </div>
+          <div>
+            <div class="field-label">Why we need it</div>
+            <div class="field-value">When a customer signs up, pays, or sends a message — n8n routes that event to the right agent or system. It's the nervous system connecting all our tools.</div>
+          </div>
+          <div>
+            <div class="field-label">Difficulty</div>
+            <div class="field-value">Easy. Visual drag-and-drop builder. No code required for most workflows. One of the fastest wins in the stack.</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: BUDGET TIERS -->
+    <section class="section">
+      <h2>Budget Tiers</h2>
+      <p class="section-intro">Three stages of factory maturity. Start at Tier 1 and let revenue fund the upgrade.</p>
+
+      <!-- Tier 1 -->
+      <div class="tier tier-starter">
+        <div class="tier-label">Tier 1 — Starter</div>
+        <div class="tier-price">$300 / month</div>
+        <p><strong>$100/person × 3 people.</strong> Each person gets Claude Code Max 5x. GitHub stays free.</p>
+        <h4>What you get</h4>
+        <ul>
+          <li>3x Claude Code Max 5x plans ($300/mo total)</li>
+          <li>GitHub Free ($0)</li>
+          <li>Each person can run Claude Code interactively</li>
+          <li>Learning specs, writing first projects, understanding the workflow</li>
+          <li>First real products started (but manually supervised)</li>
+        </ul>
+        <h4>What you can't do yet</h4>
+        <p class="cant-do">Run automated agent loops 24/7 — high-volume scenario testing — ship at factory scale. That's fine. Month 1-3 is for learning the system.</p>
+        <div class="callout success" style="margin-top:1rem; margin-bottom:0;">
+          <strong>Perfect for:</strong> Months 1–3 while learning. This is exactly where you are right now.
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="tier tier-growth">
+        <div class="tier-label">Tier 2 — Growth</div>
+        <div class="tier-price">$1,000 – $3,000 / month</div>
+        <p><strong>First revenue funds the upgrade.</strong> API access unlocks automated loops.</p>
+        <h4>What you get</h4>
+        <ul>
+          <li>3x Claude Code Max 5x: $300/mo</li>
+          <li>Claude API tokens: $500–$2,000/mo (this is where agents run overnight)</li>
+          <li>GitHub Team: $12/mo</li>
+          <li>Cloud hosting (small): $50–$100/mo</li>
+          <li>Automated agent runs, scenario testing at volume</li>
+          <li>First real products shipping and generating revenue</li>
+        </ul>
+        <div class="callout important" style="margin-top:1rem; margin-bottom:0;">
+          <strong>Perfect for:</strong> When first revenue comes in. Don't upgrade until money justifies it.
+        </div>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="tier tier-factory">
+        <div class="tier-label">Tier 3 — Full Factory</div>
+        <div class="tier-price">$5,000 – $15,000 / month</div>
+        <p><strong>Where StrongDM operates.</strong> Continuous agent swarms. Products shipping daily without human coding input.</p>
+        <h4>What you get</h4>
+        <ul>
+          <li>3x Claude Code Max 20x: $600/mo</li>
+          <li>Claude API tokens: $3,000–$12,000/mo (swarms running continuously)</li>
+          <li>Cloud infrastructure: $500–$1,000/mo</li>
+          <li>Evaluation tools: $200–$500/mo</li>
+          <li>Continuous agent swarms — Digital Twin Universe — high-volume production</li>
+          <li>The lights-out factory. Humans define goals; machines build.</li>
+        </ul>
+        <div class="callout" style="margin-top:1rem; margin-bottom:0; border-left-color: var(--accent-purple);">
+          <strong>Perfect for:</strong> When revenue justifies it. At this spend, the factory should be generating $30K–$100K/mo in output value.
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <h3>Tier Comparison</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th style="color:var(--accent-green);">Tier 1 — Starter</th>
+            <th style="color:var(--accent-orange);">Tier 2 — Growth</th>
+            <th style="color:var(--accent-purple);">Tier 3 — Factory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monthly Cost</td>
+            <td>$300</td>
+            <td>$1K – $3K</td>
+            <td>$5K – $15K</td>
+          </tr>
+          <tr>
+            <td>Cost Per Person</td>
+            <td>$100</td>
+            <td>$333 – $1,000</td>
+            <td>$1,667 – $5,000</td>
+          </tr>
+          <tr>
+            <td>Claude Code Plan</td>
+            <td>Max 5x ($100/mo each)</td>
+            <td>Max 5x ($100/mo each)</td>
+            <td>Max 20x ($200/mo each)</td>
+          </tr>
+          <tr>
+            <td>API Access</td>
+            <td>No</td>
+            <td>Yes ($500–$2K/mo)</td>
+            <td>Yes ($3K–$12K/mo)</td>
+          </tr>
+          <tr>
+            <td>Automated Loops</td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>Yes (continuous)</td>
+          </tr>
+          <tr>
+            <td>Production Volume</td>
+            <td>Low (learning)</td>
+            <td>Medium (first products)</td>
+            <td>High (factory scale)</td>
+          </tr>
+          <tr>
+            <td>When to Use</td>
+            <td>Months 1–3</td>
+            <td>When revenue starts</td>
+            <td>When revenue justifies</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 4: TOKEN ECONOMICS CHEAT SHEET -->
+    <section class="section">
+      <h2>Token Economics Cheat Sheet</h2>
+      <p class="section-intro">Know which model to reach for. Wrong choice = wasted money. Right choice = same output, fraction of the cost.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Input Cost</th>
+            <th>Output Cost</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Opus 4.6</strong></td>
+            <td>$5 / million</td>
+            <td>$25 / million</td>
+            <td>Hard problems, architecture, security decisions</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Sonnet 4.6</strong></td>
+            <td>~$3 / million</td>
+            <td>~$15 / million</td>
+            <td>Most coding tasks, features, refactoring — daily workhorse</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Haiku 4.5</strong></td>
+            <td>~$0.25 / million</td>
+            <td>~$1.25 / million</td>
+            <td>Simple tasks, routing decisions, formatting, classification</td>
+          </tr>
+          <tr>
+            <td><strong>GPT-5 (Codex)</strong></td>
+            <td>$1.25 / million</td>
+            <td>$10 / million</td>
+            <td>Alternative pipeline, different model strengths, comparison runs</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout important">
+        <div class="callout-title">Pro Tips — Save Real Money</div>
+        <ul style="margin-bottom:0;">
+          <li><strong>Default to Sonnet.</strong> Use Haiku for simple stuff. Only pull Opus for critical decisions — it's 20x more expensive than Haiku.</li>
+          <li><strong>Batch API = 50% discount.</strong> Slower (hours instead of seconds), but perfect for overnight evaluation runs and bulk generation.</li>
+          <li><strong>Prompt caching saves 90%.</strong> If you send the same system prompt or codebase context repeatedly, caching means you pay almost nothing for repeated reads.</li>
+          <li><strong>Right-size your context.</strong> Sending your entire codebase when only one file matters wastes tokens. Claude Code handles this automatically — but in custom pipelines, be deliberate.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DAY 1 SHOPPING LIST -->
+    <section class="section">
+      <h2>Day 1 Shopping List</h2>
+      <p class="section-intro">What every person needs to start building. Nothing else required.</p>
+
+      <div class="card">
+        <h3 style="margin-top:0;">What Each Person Needs</h3>
+        <ul class="checklist">
+          <li>
+            <span class="check-icon done">✓</span>
+            <div>
+              <strong>MacBook</strong>
+              <div class="check-detail">You already have this. You're ready.</div>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon todo">→</span>
+            <div>
+              <strong>Claude Code Max 5x plan — $100/mo</strong>
+              <div class="check-detail">Sign up at <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. This is your main tool.</div>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon todo">→</span>
+            <div>
+              <strong>GitHub account — Free</strong>
+              <div class="check-detail">Create an account at <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. Where your code lives.</div>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon todo">→</span>
+            <div>
+              <strong>Terminal basics</strong>
+              <div class="check-detail">Already on your Mac (Spotlight → Terminal). We'll learn the commands we need as we go — no prior experience required.</div>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon done">✓</span>
+            <div>
+              <strong>Total Day 1 cost: $100 per person</strong>
+              <div class="check-detail">$300 total for the team. That's your entire starting budget.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="callout success">
+        <div class="callout-title">That's it.</div>
+        $100 and a MacBook. You have everything you need to start building a dark factory. The most expensive tool is your brain.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top:4rem; padding-top:2rem; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.85rem; text-align:center;">
+      Dark Factory Project — Built Feb 2026
+    </footer>
+
+  </div><!-- /container -->
+</body>
+</html>

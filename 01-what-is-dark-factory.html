@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Concept — Dark Factory</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="nav">
+    <span class="brand">Dark Factory</span>
+    <a href="index.html">Home</a>
+    <a href="01-what-is-dark-factory.html" class="active">The Concept</a>
+    <a href="02-our-playbook.html">Our Playbook</a>
+    <a href="03-tools-and-costs.html">Tools &amp; Costs</a>
+    <a href="04-spec-writing-guide.html">Spec Writing</a>
+    <a href="05-revenue-opportunities.html">Revenue</a>
+  </nav>
+
+  <div class="container">
+
+    <h1>The Concept</h1>
+    <p class="subtitle">What a "dark factory" is, why it matters, and why we're building one.</p>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: What Is a Dark Factory? -->
+    <!-- ============================================================ -->
+    <h2>What Is a Dark Factory?</h2>
+
+    <p>
+      The name comes from a real place: <strong>Fanuc's robot manufacturing plant in Japan</strong>.
+      It runs 24 hours a day, producing industrial robots — with the lights off.
+      No humans on the floor. Robots build robots in the dark.
+    </p>
+
+    <p>
+      In software, a dark factory means the same thing:
+      <strong>AI agents write all the code, test all the code, and ship it.</strong>
+      Humans don't write code. They write <em>specifications</em> — clear descriptions of what the
+      software should do — and check whether the output actually works.
+    </p>
+
+    <p>
+      This idea was named and defined by <strong>Dan Shapiro</strong> (CEO of Glowforge) in January 2026
+      as <em>Level 5</em> of his "Five Levels of Vibe Coding" framework.
+    </p>
+
+    <p>Here's the basic loop:</p>
+
+    <div class="flow">
+      <div class="flow-box highlight">Spec<br/><small style="color:var(--text-muted);font-weight:400;">You write this</small></div>
+      <div class="flow-arrow">&#8594;</div>
+      <div class="flow-box">AI Agent<br/><small style="color:var(--text-muted);font-weight:400;">Builds it</small></div>
+      <div class="flow-arrow">&#8594;</div>
+      <div class="flow-box">Code</div>
+      <div class="flow-arrow">&#8594;</div>
+      <div class="flow-box">Scenarios<br/><small style="color:var(--text-muted);font-weight:400;">Test it</small></div>
+      <div class="flow-arrow">&#8594;</div>
+      <div class="flow-box highlight">Ship<br/><small style="color:var(--text-muted);font-weight:400;">Working software</small></div>
+    </div>
+
+    <p>
+      No human writes or reviews the code between "Spec" and "Ship." That's the factory.
+    </p>
+
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: The Five Levels -->
+    <!-- ============================================================ -->
+    <h2>The Five Levels</h2>
+
+    <p>
+      Dan Shapiro's framework describes how deeply AI is involved in software development.
+      Most people — even developers who call themselves "AI-native" — are stuck somewhere in the middle.
+      Our target is the top.
+    </p>
+
+    <!-- Visual level bar: 6 segments, last = current target -->
+    <div class="level-bar">
+      <div class="level filled"></div>
+      <div class="level filled"></div>
+      <div class="level filled"></div>
+      <div class="level filled"></div>
+      <div class="level filled"></div>
+      <div class="level current"></div>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem;">
+      Level 0 through Level 5 — our target is glowing orange at the end.
+    </p>
+
+    <!-- Level cards -->
+    <div class="level-card">
+      <div class="level-number">0</div>
+      <div class="level-body">
+        <h4>Spicy Autocomplete <span><span class="badge badge-blue">Entry</span></span></h4>
+        <p>AI suggests the next line, you accept or reject. Think of it as a faster Tab key. You're still writing everything yourself — AI is just predicting what comes next.</p>
+      </div>
+    </div>
+
+    <div class="level-card">
+      <div class="level-number">1</div>
+      <div class="level-body">
+        <h4>Coding Intern <span><span class="badge badge-blue">Entry</span></span></h4>
+        <p>You hand AI a small, specific task: "write this function," "explain this error." You review everything that comes back before using it. AI does chunks; you're still the architect.</p>
+      </div>
+    </div>
+
+    <div class="level-card">
+      <div class="level-number">2</div>
+      <div class="level-body">
+        <h4>Junior Developer <span><span class="badge badge-orange">Intermediate</span></span></h4>
+        <p>AI handles multi-file changes and navigates real codebases. You describe a feature, it writes it across several files. <strong>90% of developers who say they're "AI-native" are stuck here.</strong> You're still reading and correcting every line.</p>
+      </div>
+    </div>
+
+    <div class="level-card">
+      <div class="level-number">3</div>
+      <div class="level-body">
+        <h4>Developer as Manager <span><span class="badge badge-orange">Intermediate</span></span></h4>
+        <p>You review AI's work at the feature or pull-request level — not line by line. You're not writing code anymore, but you're still reading all of it. <strong>Most people top out here.</strong></p>
+      </div>
+    </div>
+
+    <div class="level-card">
+      <div class="level-number">4</div>
+      <div class="level-body">
+        <h4>Developer as PM <span><span class="badge badge-purple">Advanced</span></span></h4>
+        <p>You write specs, step away for hours, come back and check whether the tests pass. You don't read the code anymore — you evaluate outcomes. Code is no longer the product. Working software is.</p>
+      </div>
+    </div>
+
+    <div class="level-card is-target">
+      <div class="level-number">5</div>
+      <div class="level-body">
+        <h4>Dark Factory <span><span class="badge badge-purple">Target</span></span></h4>
+        <p>Black box. Specs go in, working software comes out. No human writes or reviews code. AI agents handle development, testing, and shipping autonomously. <strong>This is our target.</strong></p>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: The Proof — StrongDM -->
+    <!-- ============================================================ -->
+    <h2>The Proof: StrongDM's Software Factory</h2>
+
+    <p>
+      This isn't theoretical. A team called <strong>StrongDM</strong> is already running a dark factory in production.
+      Three engineers — Justin McCarthy (CTO), Jay Taylor, and Navan Chauhan — started it in July 2025.
+    </p>
+
+    <div class="proof-stats">
+      <div class="proof-stat">
+        <div class="number">3</div>
+        <div class="label">Engineers total</div>
+      </div>
+      <div class="proof-stat">
+        <div class="number">16K</div>
+        <div class="label">Lines of Rust<br/>written by AI</div>
+      </div>
+      <div class="proof-stat">
+        <div class="number">9.5K</div>
+        <div class="label">Lines of Go<br/>written by AI</div>
+      </div>
+      <div class="proof-stat">
+        <div class="number">6.7K</div>
+        <div class="label">Lines of TypeScript<br/>written by AI</div>
+      </div>
+      <div class="proof-stat">
+        <div class="number">$1K</div>
+        <div class="label">Per engineer/day<br/>in AI token costs</div>
+      </div>
+    </div>
+
+    <p>
+      Their product — CXDB — is a database written entirely by AI. Zero human code.
+      Their open-source agent, <strong>Attractor</strong>
+      (<a href="https://github.com/strongdm/attractor" target="_blank" rel="noopener">github.com/strongdm/attractor</a>),
+      is literally just <strong>three markdown specification files</strong>. No code in the repo.
+      You feed those specs to an AI and it builds itself.
+    </p>
+
+    <details>
+      <summary>What Simon Willison said about it</summary>
+      <div class="content">
+        <p>
+          Simon Willison is one of the most respected voices in developer tooling — he created Django
+          (the web framework that powers Instagram and Pinterest) and writes the most-read
+          independent analysis of AI development tools.
+        </p>
+        <p>
+          He called StrongDM's approach <em>"the most ambitious form of AI assisted software
+          development I've seen yet."</em>
+        </p>
+        <p>
+          That's not marketing copy. That's a credible technical expert saying something genuinely new is happening.
+        </p>
+      </div>
+    </details>
+
+    <div class="callout success">
+      <div class="callout-title">The Takeaway</div>
+      If 3 engineers can ship production software this way, so can we.
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: Scenarios vs Tests -->
+    <!-- ============================================================ -->
+    <h2>Scenarios vs Tests: The Breakthrough</h2>
+
+    <p>
+      This is the hardest concept to grasp — and the most important one.
+      The dark factory only works because of a specific insight about how AI is evaluated.
+    </p>
+
+    <div class="compare-grid">
+      <div class="compare-card bad">
+        <h4><span>&#10007;</span> Traditional Tests</h4>
+        <p>
+          Tests live <strong>inside the codebase</strong>. The AI can see them while it's writing code.
+          This creates a serious problem: the AI can "cheat."
+          It can write code that passes the test without actually doing the right thing.
+        </p>
+        <p>
+          It's like a student who memorizes the answer key instead of learning the material.
+          They ace the test. They fail in the real world.
+        </p>
+        <div class="example">
+          Test says: <em>"function returns true when user is admin."</em><br/>
+          AI writes: <code>return true;</code><br/>
+          Test passes. Feature is completely broken.
+        </div>
+      </div>
+
+      <div class="compare-card good">
+        <h4><span>&#10003;</span> Scenarios</h4>
+        <p>
+          Scenarios live <strong>outside the codebase</strong>. The AI never sees them during development.
+          They describe what the software should <em>do</em> from a user's perspective — not how the code should look.
+        </p>
+        <p>
+          It's like a holdout set in machine learning: data the model was never trained on,
+          used only to measure whether it actually learned anything.
+        </p>
+        <div class="example">
+          Scenario says: <em>"When an admin logs in, they see the admin dashboard with user management tools and can deactivate accounts."</em><br/>
+          The AI has to actually build the real feature to pass this.
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Why this changes everything</summary>
+      <div class="content">
+        <p>
+          Traditional software testing was designed for humans who write code.
+          Tests are documentation — they help the next developer understand what the code is supposed to do.
+        </p>
+        <p>
+          But AI isn't the next developer. It's the current developer. And it can read the tests
+          before, during, and after writing code. That means tests become a roadmap to passing grades,
+          not a measure of real quality.
+        </p>
+        <p>
+          Scenarios solve this by enforcing a clean separation: the AI builds in the dark,
+          and scenarios evaluate the result from the outside. The AI can't optimize for the test
+          because it doesn't know what the test is.
+        </p>
+        <p>
+          This is also why human review of code (Level 3) is becoming less useful.
+          If you can't trust the tests, and the AI wrote all the code, what exactly are you reviewing?
+          Scenarios let you verify outcomes instead of reading code.
+        </p>
+      </div>
+    </details>
+
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: Digital Twin Universe -->
+    <!-- ============================================================ -->
+    <h2>Digital Twin Universe</h2>
+
+    <p>
+      Most software doesn't live in isolation. It talks to other services: Slack, Stripe, Google,
+      authentication providers, databases. Testing those integrations is slow and expensive —
+      real API calls, rate limits, costs per request.
+    </p>
+
+    <p>
+      StrongDM solved this by building <strong>behavioral clones</strong> of the services they depend on.
+      Fake versions of real services that behave exactly the same way — but run locally on their machines.
+    </p>
+
+    <div class="twin-grid">
+      <div class="twin-pill">Okta</div>
+      <div class="twin-pill">Jira</div>
+      <div class="twin-pill">Slack</div>
+      <div class="twin-pill">Google Docs</div>
+      <div class="twin-pill">Google Drive</div>
+      <div class="twin-pill">Google Sheets</div>
+    </div>
+
+    <p style="margin-top:0.5rem;">
+      These clones: no API costs, no rate limits, no network latency, unlimited parallel tests.
+      AI agents can run <strong>thousands of integration tests per hour</strong> against these twins,
+      iterating fast without hitting production systems.
+    </p>
+
+    <details>
+      <summary>How we'll apply this</summary>
+      <div class="content">
+        <p>
+          For every product we build that connects to an external service, we'll create a
+          local behavioral clone. If our SEO tool pulls from Google Search Console,
+          we build a fake Google Search Console that returns predictable test data.
+          If our automation platform sends Slack messages, we build a fake Slack that
+          logs what it receives.
+        </p>
+        <p>
+          This means our factory can test and iterate without touching live customer accounts,
+          running up API bills, or waiting for external services to respond.
+        </p>
+        <p>
+          It also means we can simulate edge cases that are hard to reproduce in the real world —
+          rate limits, API errors, network timeouts — and make sure our software handles them correctly.
+        </p>
+      </div>
+    </details>
+
+
+    <!-- ============================================================ -->
+    <!-- SECTION 6: Why This Matters For Us -->
+    <!-- ============================================================ -->
+    <h2>Why This Matters For Us</h2>
+
+    <p>
+      We're 3 people working with $300/mo in tooling budget.
+      StrongDM started the same way: 3 people, limited resources, a clear idea of what they wanted to build.
+    </p>
+
+    <p>
+      The tools exist today. <strong>Claude Code</strong> (Anthropic's coding agent),
+      <strong>Attractor</strong> (StrongDM's open-source spec-to-software system),
+      and a growing ecosystem of open-source agents are available right now.
+      We don't need to wait for this technology to mature — it's mature enough.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Our Advantage</h3>
+        <p>
+          Domain expertise in SEO, automation, and cybersecurity. The factory doesn't replace that —
+          it amplifies it. An AI can write the code. Only we know which problem is worth solving
+          for our clients.
+        </p>
+      </div>
+      <div class="card">
+        <h3>The Collapsing Cost of Software</h3>
+        <p>
+          Markets that required a 10-person engineering team to enter now require 3.
+          In 12 months, maybe 1. We're entering the window where small teams can compete
+          in markets that were previously closed to them.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout important">
+      <div class="callout-title">The Core Insight</div>
+      The dark factory doesn't need more engineers. It needs better specifications.
+      And better specs come from deeper understanding of what customers actually need —
+      which is exactly what we're building.
+    </div>
+
+    <p>
+      The next pages cover how we're setting up our factory, what tools we're using,
+      and — most importantly — how to write the specifications that make it run.
+    </p>
+
+  </div><!-- /container -->
+
+  <footer class="footer">
+    Dark Factory Project &mdash; Built Feb 2026
+  </footer>
+
+</body>
+</html>
